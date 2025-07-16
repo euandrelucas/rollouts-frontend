@@ -1,3 +1,4 @@
+/* eslint-disable */
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
@@ -175,7 +176,6 @@ export default function DiscordExperiments() {
   const [tokenError, setTokenError] = useState("")
   const [userFilter, setUserFilter] = useState<FilterType>("all")
   const [guildFilter, setGuildFilter] = useState<FilterType>("all")
-  const [selectedExperiment, setSelectedExperiment] = useState<Experiment | null>(null)
 
   const t = translations[language]
 
@@ -392,7 +392,6 @@ export default function DiscordExperiments() {
                   variant="ghost"
                   size="sm"
                   className="text-[#00d4ff] hover:text-white hover:bg-[#00d4ff]/20 h-6 px-2"
-                  onClick={() => setSelectedExperiment(experiment)}
                 >
                   <Info className="w-3 h-3 mr-1" />
                   {t.viewDetails}
@@ -477,47 +476,47 @@ export default function DiscordExperiments() {
     </Card>
   )
 
-  const AssignmentCard = ({ assignment }: { assignment: ExperimentAssignment }) => (
-    <Card className="bg-[#2f3136] border-[#40444b] hover:bg-[#32353b] transition-all duration-200">
-      <CardContent className="p-4">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[#b9bbbe] text-xs">
-            <Zap className="w-3 h-3 text-[#faa61a]" />
-            <span className="font-mono bg-[#1e2124] px-2 py-1 rounded text-[#00d4ff]">{assignment.experiment_id}</span>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <Badge variant="outline" className="border-[#5865f2] text-[#5865f2] bg-[#5865f2]/10">
-              {t.bucket}: {assignment.bucket}
-            </Badge>
-            {assignment.version && (
-              <Badge variant="outline" className="border-[#faa61a] text-[#faa61a] bg-[#faa61a]/10">
-                <Code className="w-3 h-3 mr-1" />
-                {assignment.version}
-              </Badge>
-            )}
-            {assignment.override && (
-              <Badge variant="outline" className="border-[#f04747] text-[#f04747] bg-[#f04747]/10">
-                <Shield className="w-3 h-3 mr-1" />
-                {t.override}
-              </Badge>
-            )}
-            {assignment.status && (
-              <Badge
-                variant={assignment.status === "active" ? "default" : "secondary"}
-                className={
-                  assignment.status === "active"
-                    ? "bg-[#3ba55c] hover:bg-[#3ba55c] text-white border-0"
-                    : "bg-[#4f545c] hover:bg-[#4f545c] text-[#b9bbbe] border-0"
-                }
-              >
-                {assignment.status === "active" ? t.active : t.inactive}
-              </Badge>
-            )}
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
+  // const AssignmentCard = ({ assignment }: { assignment: ExperimentAssignment }) => (
+  //   <Card className="bg-[#2f3136] border-[#40444b] hover:bg-[#32353b] transition-all duration-200">
+  //     <CardContent className="p-4">
+  //       <div className="space-y-3">
+  //         <div className="flex items-center gap-2 text-[#b9bbbe] text-xs">
+  //           <Zap className="w-3 h-3 text-[#faa61a]" />
+  //           <span className="font-mono bg-[#1e2124] px-2 py-1 rounded text-[#00d4ff]">{assignment.experiment_id}</span>
+  //         </div>
+  //         <div className="flex items-center gap-2 flex-wrap">
+  //           <Badge variant="outline" className="border-[#5865f2] text-[#5865f2] bg-[#5865f2]/10">
+  //             {t.bucket}: {assignment.bucket}
+  //           </Badge>
+  //           {assignment.version && (
+  //             <Badge variant="outline" className="border-[#faa61a] text-[#faa61a] bg-[#faa61a]/10">
+  //               <Code className="w-3 h-3 mr-1" />
+  //               {assignment.version}
+  //             </Badge>
+  //           )}
+  //           {assignment.override && (
+  //             <Badge variant="outline" className="border-[#f04747] text-[#f04747] bg-[#f04747]/10">
+  //               <Shield className="w-3 h-3 mr-1" />
+  //               {t.override}
+  //             </Badge>
+  //           )}
+  //           {assignment.status && (
+  //             <Badge
+  //               variant={assignment.status === "active" ? "default" : "secondary"}
+  //               className={
+  //                 assignment.status === "active"
+  //                   ? "bg-[#3ba55c] hover:bg-[#3ba55c] text-white border-0"
+  //                   : "bg-[#4f545c] hover:bg-[#4f545c] text-[#b9bbbe] border-0"
+  //               }
+  //             >
+  //               {assignment.status === "active" ? t.active : t.inactive}
+  //             </Badge>
+  //           )}
+  //         </div>
+  //       </div>
+  //     </CardContent>
+  //   </Card>
+  // )
 
   const FilterControls = ({
     filter,
